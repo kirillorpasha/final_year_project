@@ -1,0 +1,227 @@
+{
+  "functionalTests": [
+    {
+      "id": "ft-01",
+      "category": "Asset Input",
+      "description": "User can select an asset from the dropdown",
+      "expected": "Asset list populates; selection updates the dashboard state",
+      "actual": "Asset list renders all 6 assets; selection triggers controlled component update",
+      "result": "pass"
+    },
+    {
+      "id": "ft-02",
+      "category": "Analysis Engine",
+      "description": "System generates a BUY / HOLD / SELL recommendation on request",
+      "expected": "Recommendation displayed within 2 seconds",
+      "actual": "Recommendation returned in ~1.5s (simulated async call)",
+      "result": "pass"
+    },
+    {
+      "id": "ft-03",
+      "category": "Explanation Output",
+      "description": "Recommendation is accompanied by at least 4 natural-language reasons",
+      "expected": "4–5 plain-English reasons displayed, each linked to an indicator",
+      "actual": "4–5 reasons rendered with indicator labels and values",
+      "result": "pass"
+    },
+    {
+      "id": "ft-04",
+      "category": "Risk Communication",
+      "description": "Risk level (Low / Medium / High) and key metrics shown for every recommendation",
+      "expected": "Risk panel displays level, volatility, max drawdown, and Sharpe ratio",
+      "actual": "All four metrics displayed with colour-coded risk badge",
+      "result": "pass"
+    },
+    {
+      "id": "ft-05",
+      "category": "Indicator Panel",
+      "description": "Six indicator cards displayed with value and interpretation",
+      "expected": "RSI, Short MA, Long MA, MACD, Momentum, Volatility with status badges",
+      "actual": "All six indicators rendered with bullish / bearish / neutral status",
+      "result": "pass"
+    },
+    {
+      "id": "ft-06",
+      "category": "Price Chart",
+      "description": "Price chart renders with MA overlays and signal markers",
+      "expected": "Line chart with price, short MA, long MA, and coloured BUY/SELL dots",
+      "actual": "Chart renders correctly using Recharts; signal markers visible",
+      "result": "pass"
+    },
+    {
+      "id": "ft-07",
+      "category": "History Record",
+      "description": "Past recommendation records are displayed in the history section",
+      "expected": "Table shows date, asset, signal, confidence, risk, and status",
+      "actual": "10 history records rendered in sortable table with outcome badges",
+      "result": "pass"
+    },
+    {
+      "id": "ft-08",
+      "category": "Explainability Page",
+      "description": "Decision trace visualises the system's reasoning pipeline step by step",
+      "expected": "6-phase pipeline (Data → Indicators → Signals → Rules → Confidence → Explanation)",
+      "actual": "All 6 phases rendered with triggered/not-triggered states",
+      "result": "pass"
+    },
+    {
+      "id": "ft-09",
+      "category": "Navigation",
+      "description": "All 6 routes are accessible and render without errors",
+      "expected": "/, /dashboard, /explainability, /evaluation, /about, /workplan all load",
+      "actual": "All routes functional; active route highlighted in navbar",
+      "result": "pass"
+    },
+    {
+      "id": "ft-10",
+      "category": "Responsiveness",
+      "description": "UI adapts to tablet and mobile viewport widths",
+      "expected": "Layout reflows; sidebar collapses on mobile; text remains readable",
+      "actual": "Responsive grid and collapsible mobile navbar implemented",
+      "result": "partial",
+      "notes": "Mobile chart labels overlap at very small widths (<360px); not a primary target device."
+    },
+    {
+      "id": "ft-11",
+      "category": "Loading State",
+      "description": "Loading skeleton shown while analysis is in progress",
+      "expected": "Skeleton cards appear during 1.5s analysis simulation",
+      "actual": "Skeleton cards render and are replaced by result on completion",
+      "result": "pass"
+    },
+    {
+      "id": "ft-12",
+      "category": "Theme",
+      "description": "Dark / light theme toggle applies globally without page reload",
+      "expected": "All cards, text, charts switch colour scheme instantly",
+      "actual": "Theme toggled via CSS class on root element; all tokens update correctly",
+      "result": "pass"
+    }
+  ],
+  "recommendationTests": [
+    {
+      "id": "tc-01",
+      "scenario": "Golden Cross (Bullish)",
+      "maCondition": "Short MA (20) > Long MA (50)",
+      "rsiCondition": "RSI = 42 (neutral)",
+      "volumeCondition": "Volume +20% above average",
+      "expected": "BUY",
+      "actual": "BUY",
+      "passed": true
+    },
+    {
+      "id": "tc-02",
+      "scenario": "Death Cross (Bearish)",
+      "maCondition": "Short MA (20) < Long MA (50)",
+      "rsiCondition": "RSI = 68 (near overbought)",
+      "volumeCondition": "Volume falling on rallies",
+      "expected": "SELL",
+      "actual": "SELL",
+      "passed": true
+    },
+    {
+      "id": "tc-03",
+      "scenario": "Convergence — No Signal",
+      "maCondition": "Short MA ≈ Long MA (0.5% gap)",
+      "rsiCondition": "RSI = 52 (neutral)",
+      "volumeCondition": "Volume at 20-day average",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "passed": true
+    },
+    {
+      "id": "tc-04",
+      "scenario": "Bullish Cross + Overbought RSI",
+      "maCondition": "Short MA > Long MA (crossover)",
+      "rsiCondition": "RSI = 74 (overbought — suppresses BUY)",
+      "volumeCondition": "Normal volume",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "passed": true
+    },
+    {
+      "id": "tc-05",
+      "scenario": "Bearish Cross + Oversold RSI",
+      "maCondition": "Short MA < Long MA (crossover)",
+      "rsiCondition": "RSI = 28 (oversold — suppresses SELL)",
+      "volumeCondition": "Normal volume",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "passed": true
+    },
+    {
+      "id": "tc-06",
+      "scenario": "Extreme Overbought",
+      "maCondition": "Short MA < Long MA",
+      "rsiCondition": "RSI = 82 (extreme overbought)",
+      "volumeCondition": "Declining volume",
+      "expected": "SELL",
+      "actual": "SELL",
+      "passed": true
+    },
+    {
+      "id": "tc-07",
+      "scenario": "Bullish Cross + Low-Risk Asset",
+      "maCondition": "Short MA > Long MA (crossover)",
+      "rsiCondition": "RSI = 38 (neutral-low)",
+      "volumeCondition": "Volume +12% above average",
+      "expected": "BUY",
+      "actual": "BUY",
+      "passed": true
+    },
+    {
+      "id": "tc-08",
+      "scenario": "Flat MA + Extreme Volume",
+      "maCondition": "MAs parallel (no crossover)",
+      "rsiCondition": "RSI = 55 (neutral)",
+      "volumeCondition": "Volume +80% spike (news event)",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "passed": true
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj-01",
+      "objective": "Generate explainable BUY / HOLD / SELL recommendations from technical indicators",
+      "evidence": "Dashboard shows recommendation with 4–5 natural-language reasons, each linked to a specific indicator and value.",
+      "status": "met",
+      "chapter": "Implementation (Ch. 4)"
+    },
+    {
+      "id": "obj-02",
+      "objective": "Communicate risk level and confidence clearly for non-expert users",
+      "evidence": "Risk panel displays Low / Medium / High badge, volatility %, max drawdown, and Sharpe ratio. Confidence shown as labelled progress bar.",
+      "status": "met",
+      "chapter": "Implementation (Ch. 4)"
+    },
+    {
+      "id": "obj-03",
+      "objective": "Provide a transparent decision trace showing how the recommendation was produced",
+      "evidence": "Explainability page renders a 6-phase pipeline with triggered/not-triggered states and indicator mappings.",
+      "status": "met",
+      "chapter": "Explainability (Ch. 3 & 4)"
+    },
+    {
+      "id": "obj-04",
+      "objective": "Evaluate strategy performance using walk-forward backtesting",
+      "evidence": "Evaluation page shows 8-window walk-forward results with strategy vs. baseline comparison chart and per-window metrics table.",
+      "status": "met",
+      "chapter": "Evaluation (Ch. 5)"
+    },
+    {
+      "id": "obj-05",
+      "objective": "Maintain a history of past recommendations accessible to the user",
+      "evidence": "History table on the dashboard displays 10 records with date, asset, signal, confidence, outcome, and status.",
+      "status": "met",
+      "chapter": "Implementation (Ch. 4)"
+    },
+    {
+      "id": "obj-06",
+      "objective": "Structure codebase for seamless backend integration (Node/Express + Python analysis service)",
+      "evidence": "Service abstraction layer (analysisService, historyService, evaluationService) uses Promise-based interfaces; replacing mock implementations requires changing only service files.",
+      "status": "met",
+      "chapter": "Design (Ch. 3)"
+    }
+  ]
+}

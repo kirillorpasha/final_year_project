@@ -1,0 +1,102 @@
+[
+  {
+    "id": "AAPL",
+    "name": "AAPL",
+    "label": "Apple Inc.",
+    "sector": "Technology",
+    "currentPrice": 213.07,
+    "change24h": 0.0,
+    "priceFormatted": "$213.07",
+    "description": "Apple Inc. designs, manufactures and markets consumer electronics, software, and online services globally."
+  },
+  {
+    "id": "MSFT",
+    "name": "MSFT",
+    "label": "Microsoft Corp.",
+    "sector": "Technology",
+    "currentPrice": 415.32,
+    "change24h": 0.0,
+    "priceFormatted": "$415.32",
+    "description": "Microsoft Corporation develops, licenses, and supports software, services, devices and solutions worldwide."
+  },
+  {
+    "id": "NVDA",
+    "name": "NVDA",
+    "label": "NVIDIA Corp.",
+    "sector": "Technology",
+    "currentPrice": 875.39,
+    "change24h": 0.0,
+    "priceFormatted": "$875.39",
+    "description": "NVIDIA Corporation designs graphics processors and system-on-chip units, and leads the AI accelerator market."
+  },
+  {
+    "id": "GOOGL",
+    "name": "GOOGL",
+    "label": "Alphabet Inc.",
+    "sector": "Technology",
+    "currentPrice": 178.45,
+    "change24h": 0.0,
+    "priceFormatted": "$178.45",
+    "description": "Alphabet Inc. is the parent company of Google and numerous subsidiaries. A major player in digital advertising and cloud."
+  },
+  {
+    "id": "AMZN",
+    "name": "AMZN",
+    "label": "Amazon.com Inc.",
+    "sector": "Consumer Discretionary",
+    "currentPrice": 198.12,
+    "change24h": 0.0,
+    "priceFormatted": "$198.12",
+    "description": "Amazon.com Inc. engages in e-commerce, cloud computing (AWS), digital streaming, and artificial intelligence."
+  },
+  {
+    "id": "META",
+    "name": "META",
+    "label": "Meta Platforms Inc.",
+    "sector": "Technology",
+    "currentPrice": 507.81,
+    "change24h": 0.0,
+    "priceFormatted": "$507.81",
+    "description": "Meta Platforms Inc. operates social media platforms including Facebook, Instagram, WhatsApp and the metaverse."
+  },
+  {
+    "id": "TSLA",
+    "name": "TSLA",
+    "label": "Tesla Inc.",
+    "sector": "Consumer Discretionary",
+    "currentPrice": 172.63,
+    "change24h": 0.0,
+    "priceFormatted": "$172.63",
+    "description": "Tesla Inc. designs, develops, manufactures, and sells electric vehicles, energy generation and storage systems."
+  },
+  {
+    "id": "JPM",
+    "name": "JPM",
+    "label": "JPMorgan Chase & Co.",
+    "sector": "Financials",
+    "currentPrice": 237.94,
+    "change24h": 0.0,
+    "priceFormatted": "$237.94",
+    "description": "JPMorgan Chase & Co. is a global financial services company offering investment banking, consumer banking, financial services."
+  },
+  {
+    "id": "XOM",
+    "name": "XOM",
+    "label": "Exxon Mobil Corp.",
+    "sector": "Energy",
+    "currentPrice": 111.28,
+    "change24h": 0.0,
+    "priceFormatted": "$111.28",
+    "description": "Exxon Mobil Corporation explores, develops, and distributes crude oil, natural gas, and petroleum products globally."
+  },
+  {
+    "id": "SPY",
+    "name": "SPY",
+    "label": "S&P 500 ETF (SPY)",
+    "sector": "ETF",
+    "currentPrice": 542.8,
+    "change24h": 0.0,
+    "priceFormatted": "$542.80",
+    "description": "The SPDR S&P 500 ETF Trust tracks the performance of the S&P 500 Index, a benchmark for US large-cap equities."
+  }
+]

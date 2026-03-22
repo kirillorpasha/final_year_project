@@ -1,0 +1,2 @@
+# Model artifacts are stored here after training.
+# Run POST /train or scripts/train_model.py to populate this directory.

@@ -1,0 +1,14 @@
+{
+  "totalReturn": "47.3%",
+  "maxDrawdown": "-15.2%",
+  "sharpeRatio": 1.42,
+  "winRate": "62.5%",
+  "totalTrades": 48,
+  "profitFactor": 1.87,
+  "avgWin": "4.2%",
+  "avgLoss": "-2.1%",
+  "bestTrade": "+12.4%",
+  "worstTrade": "-6.8%",
+  "avgHoldingPeriod": "8.3 days",
+  "testPeriod": "Jan 2023 - Dec 2024"
+}

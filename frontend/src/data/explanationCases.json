@@ -1,0 +1,434 @@
+[
+  {
+    "id": "exp-buy-01",
+    "signal": "BUY",
+    "asset": "BTC-USD",
+    "date": "2025-03-14",
+    "traceSteps": [
+      {
+        "step": 1,
+        "phase": "data",
+        "label": "Price Data Loaded",
+        "description": "30-day OHLCV dataset fetched for BTC/USD",
+        "detail": "1,440 hourly data points ingested. No gaps or anomalies detected.",
+        "triggered": true,
+        "value": "30 trading days"
+      },
+      {
+        "step": 2,
+        "phase": "signal",
+        "label": "Moving Averages Computed",
+        "description": "Short MA (20) and Long MA (50) calculated from closing prices",
+        "detail": "Short MA: $81,420 | Long MA: $78,950 | Gap: +3.1% — bullish separation",
+        "triggered": true,
+        "value": "MA gap: +3.1%"
+      },
+      {
+        "step": 3,
+        "phase": "signal",
+        "label": "RSI Evaluated",
+        "description": "14-period RSI computed and checked against thresholds",
+        "detail": "RSI: 44.2 — Below overbought threshold of 70. Room for further upside.",
+        "triggered": true,
+        "value": "RSI 44.2 — neutral"
+      },
+      {
+        "step": 4,
+        "phase": "rule",
+        "label": "BUY Rule Matched",
+        "description": "Primary BUY conditions satisfied",
+        "detail": "Rule: IF short_MA > long_MA AND rsi < 70 THEN signal = BUY",
+        "triggered": true,
+        "value": "Both conditions met"
+      },
+      {
+        "step": 5,
+        "phase": "aggregate",
+        "label": "Confidence Scored",
+        "description": "Signal strength computed from indicator convergence",
+        "detail": "MA gap strength: 35% | RSI score: 28% | Volume confirmation: 15% | Total: 78%",
+        "triggered": true,
+        "value": "Confidence: 78%"
+      },
+      {
+        "step": 6,
+        "phase": "explain",
+        "label": "Explanation Generated",
+        "description": "Natural-language reasons compiled for the user-facing output",
+        "detail": "4 reasons generated, each mapping an indicator to a plain-English interpretation.",
+        "triggered": true,
+        "value": "4 reasons"
+      }
+    ],
+    "reasons": [
+      {
+        "indicator": "MA Crossover",
+        "value": "Short MA > Long MA",
+        "interpretation": "Upward momentum is building. Historically, this crossover pattern precedes continued price appreciation.",
+        "contribution": "positive"
+      },
+      {
+        "indicator": "RSI",
+        "value": "44.2",
+        "interpretation": "The asset is not overbought. There is room for further upside before reaching extreme levels.",
+        "contribution": "positive"
+      },
+      {
+        "indicator": "Volume",
+        "value": "+23% above average",
+        "interpretation": "Increased trading volume confirms genuine market interest, not a false breakout.",
+        "contribution": "positive"
+      },
+      {
+        "indicator": "Support Level",
+        "value": "Price above $80,400",
+        "interpretation": "Holding above the key support level reduces the risk of a sharp downside move.",
+        "contribution": "positive"
+      }
+    ],
+    "indicators": [
+      {
+        "id": "rsi",
+        "name": "Relative Strength Index",
+        "shortName": "RSI",
+        "value": "44.2",
+        "rawValue": 44.2,
+        "interpretation": "Neutral — not overbought or oversold",
+        "status": "neutral"
+      },
+      {
+        "id": "ma-short",
+        "name": "Short Moving Average",
+        "shortName": "MA(20)",
+        "value": "$81,420",
+        "rawValue": 81420,
+        "interpretation": "Above long MA — bullish crossover confirmed",
+        "status": "bullish"
+      },
+      {
+        "id": "ma-long",
+        "name": "Long Moving Average",
+        "shortName": "MA(50)",
+        "value": "$78,950",
+        "rawValue": 78950,
+        "interpretation": "Rising trend — supports bullish case",
+        "status": "bullish"
+      },
+      {
+        "id": "macd",
+        "name": "MACD",
+        "shortName": "MACD",
+        "value": "+320",
+        "rawValue": 320,
+        "interpretation": "Positive MACD histogram — momentum is bullish",
+        "status": "bullish"
+      },
+      {
+        "id": "momentum",
+        "name": "Momentum (10)",
+        "shortName": "MOM",
+        "value": "+2,150",
+        "rawValue": 2150,
+        "interpretation": "Positive momentum over past 10 periods",
+        "status": "bullish"
+      },
+      {
+        "id": "volatility",
+        "name": "Volatility (30d)",
+        "shortName": "VOL",
+        "value": "18.4%",
+        "rawValue": 18.4,
+        "interpretation": "Moderate volatility — within normal range",
+        "status": "neutral"
+      }
+    ]
+  },
+  {
+    "id": "exp-sell-01",
+    "signal": "SELL",
+    "asset": "AAPL",
+    "date": "2025-03-05",
+    "traceSteps": [
+      {
+        "step": 1,
+        "phase": "data",
+        "label": "Price Data Loaded",
+        "description": "30-day OHLCV dataset fetched for AAPL",
+        "detail": "1,440 data points ingested. Closing prices range: $186.20 – $198.40.",
+        "triggered": true,
+        "value": "30 trading days"
+      },
+      {
+        "step": 2,
+        "phase": "signal",
+        "label": "Moving Averages Computed",
+        "description": "Short MA (20) crossed below Long MA (50)",
+        "detail": "Short MA: $191.80 | Long MA: $194.20 | Gap: -1.2% — bearish crossover detected",
+        "triggered": true,
+        "value": "MA gap: -1.2%"
+      },
+      {
+        "step": 3,
+        "phase": "signal",
+        "label": "RSI Evaluated",
+        "description": "RSI near overbought threshold — confirms bearish pressure",
+        "detail": "RSI: 71.3 — Above overbought threshold of 70. Upside potential is limited.",
+        "triggered": true,
+        "value": "RSI 71.3 — overbought"
+      },
+      {
+        "step": 4,
+        "phase": "rule",
+        "label": "SELL Rule Matched",
+        "description": "Primary SELL conditions satisfied",
+        "detail": "Rule: IF short_MA < long_MA AND rsi > 70 THEN signal = SELL",
+        "triggered": true,
+        "value": "Both conditions met"
+      },
+      {
+        "step": 5,
+        "phase": "aggregate",
+        "label": "Confidence Scored",
+        "description": "Signal strength computed — both indicators aligned bearishly",
+        "detail": "MA crossover strength: 38% | RSI overbought penalty: 30% | Volume: 14% | Total: 82%",
+        "triggered": true,
+        "value": "Confidence: 82%"
+      },
+      {
+        "step": 6,
+        "phase": "explain",
+        "label": "Explanation Generated",
+        "description": "Natural-language reasons compiled for the user",
+        "detail": "4 reasons generated highlighting bearish crossover, RSI, and volume divergence.",
+        "triggered": true,
+        "value": "4 reasons"
+      }
+    ],
+    "reasons": [
+      {
+        "indicator": "MA Crossover",
+        "value": "Short MA < Long MA",
+        "interpretation": "Downward momentum is dominant. A bearish crossover indicates the trend has shifted lower.",
+        "contribution": "negative"
+      },
+      {
+        "indicator": "RSI",
+        "value": "71.3",
+        "interpretation": "Asset is approaching overbought territory. Upside is limited and a reversal is more likely.",
+        "contribution": "negative"
+      },
+      {
+        "indicator": "Volume",
+        "value": "-18% on rallies",
+        "interpretation": "Falling volume on price rallies suggests buying conviction is weakening.",
+        "contribution": "negative"
+      },
+      {
+        "indicator": "Support Break",
+        "value": "Below $193.50",
+        "interpretation": "The breach of a key support level signals increased downside risk.",
+        "contribution": "negative"
+      }
+    ],
+    "indicators": [
+      {
+        "id": "rsi",
+        "name": "Relative Strength Index",
+        "shortName": "RSI",
+        "value": "71.3",
+        "rawValue": 71.3,
+        "interpretation": "Near overbought — risk of reversal is elevated",
+        "status": "bearish"
+      },
+      {
+        "id": "ma-short",
+        "name": "Short Moving Average",
+        "shortName": "MA(20)",
+        "value": "$191.80",
+        "rawValue": 191.8,
+        "interpretation": "Below long MA — bearish crossover confirmed",
+        "status": "bearish"
+      },
+      {
+        "id": "ma-long",
+        "name": "Long Moving Average",
+        "shortName": "MA(50)",
+        "value": "$194.20",
+        "rawValue": 194.2,
+        "interpretation": "Short MA has crossed below — trend is now down",
+        "status": "bearish"
+      },
+      {
+        "id": "macd",
+        "name": "MACD",
+        "shortName": "MACD",
+        "value": "-0.42",
+        "rawValue": -0.42,
+        "interpretation": "Negative MACD histogram — bearish momentum building",
+        "status": "bearish"
+      },
+      {
+        "id": "momentum",
+        "name": "Momentum (10)",
+        "shortName": "MOM",
+        "value": "-2.80",
+        "rawValue": -2.8,
+        "interpretation": "Negative momentum — price declining over last 10 sessions",
+        "status": "bearish"
+      },
+      {
+        "id": "volatility",
+        "name": "Volatility (30d)",
+        "shortName": "VOL",
+        "value": "22.1%",
+        "rawValue": 22.1,
+        "interpretation": "Above-average volatility — elevated risk environment",
+        "status": "bearish"
+      }
+    ]
+  },
+  {
+    "id": "exp-hold-01",
+    "signal": "HOLD",
+    "asset": "ETH-USD",
+    "date": "2025-03-10",
+    "traceSteps": [
+      {
+        "step": 1,
+        "phase": "data",
+        "label": "Price Data Loaded",
+        "description": "30-day OHLCV dataset fetched for ETH/USD",
+        "detail": "1,440 data points ingested. Price range: $3,660 – $3,940.",
+        "triggered": true,
+        "value": "30 trading days"
+      },
+      {
+        "step": 2,
+        "phase": "signal",
+        "label": "Moving Averages Computed",
+        "description": "Short MA (20) and Long MA (50) converging — no crossover",
+        "detail": "Short MA: $3,814 | Long MA: $3,798 | Gap: +0.4% — MAs are very close together.",
+        "triggered": true,
+        "value": "MA gap: +0.4%"
+      },
+      {
+        "step": 3,
+        "phase": "signal",
+        "label": "RSI Evaluated",
+        "description": "RSI in neutral zone — no directional bias",
+        "detail": "RSI: 52.0 — Perfectly neutral. Neither overbought nor oversold.",
+        "triggered": true,
+        "value": "RSI 52.0 — neutral"
+      },
+      {
+        "step": 4,
+        "phase": "rule",
+        "label": "HOLD Rule Applied",
+        "description": "Neither BUY nor SELL conditions met — default to HOLD",
+        "detail": "Rule: IF NOT (BUY_conditions OR SELL_conditions) THEN signal = HOLD",
+        "triggered": true,
+        "value": "No crossover detected"
+      },
+      {
+        "step": 5,
+        "phase": "aggregate",
+        "label": "Confidence Scored",
+        "description": "Lower confidence due to absence of strong directional signal",
+        "detail": "Convergence factor: 20% | Neutral RSI: 25% | Low volume: 20% | Total: 65%",
+        "triggered": true,
+        "value": "Confidence: 65%"
+      },
+      {
+        "step": 6,
+        "phase": "explain",
+        "label": "Explanation Generated",
+        "description": "Natural-language reasons reflecting uncertainty and consolidation",
+        "detail": "4 reasons generated, highlighting converging MAs, neutral RSI, and range-bound price.",
+        "triggered": true,
+        "value": "4 reasons"
+      }
+    ],
+    "reasons": [
+      {
+        "indicator": "MA Convergence",
+        "value": "Gap: 0.4%",
+        "interpretation": "Moving averages are very close together. No clear trend direction has been established yet.",
+        "contribution": "neutral"
+      },
+      {
+        "indicator": "RSI",
+        "value": "52.0",
+        "interpretation": "A neutral RSI provides no directional momentum bias. The asset is neither trending strongly up nor down.",
+        "contribution": "neutral"
+      },
+      {
+        "indicator": "Volume",
+        "value": "At 20-day average",
+        "interpretation": "No abnormal volume activity. Market participants are in a wait-and-see mode.",
+        "contribution": "neutral"
+      },
+      {
+        "indicator": "Price Range",
+        "value": "±2.3% consolidation band",
+        "interpretation": "Price is consolidating. A sustained breakout above resistance or below support would trigger a new signal.",
+        "contribution": "neutral"
+      }
+    ],
+    "indicators": [
+      {
+        "id": "rsi",
+        "name": "Relative Strength Index",
+        "shortName": "RSI",
+        "value": "52.0",
+        "rawValue": 52.0,
+        "interpretation": "Neutral — no clear directional bias",
+        "status": "neutral"
+      },
+      {
+        "id": "ma-short",
+        "name": "Short Moving Average",
+        "shortName": "MA(20)",
+        "value": "$3,814",
+        "rawValue": 3814,
+        "interpretation": "Converging with long MA — no signal yet",
+        "status": "neutral"
+      },
+      {
+        "id": "ma-long",
+        "name": "Long Moving Average",
+        "shortName": "MA(50)",
+        "value": "$3,798",
+        "rawValue": 3798,
+        "interpretation": "Gap narrowing — watch for a potential crossover",
+        "status": "neutral"
+      },
+      {
+        "id": "macd",
+        "name": "MACD",
+        "shortName": "MACD",
+        "value": "+12",
+        "rawValue": 12,
+        "interpretation": "Near zero — weak or no directional momentum",
+        "status": "neutral"
+      },
+      {
+        "id": "momentum",
+        "name": "Momentum (10)",
+        "shortName": "MOM",
+        "value": "+45",
+        "rawValue": 45,
+        "interpretation": "Marginal positive — no strong conviction either way",
+        "status": "neutral"
+      },
+      {
+        "id": "volatility",
+        "name": "Volatility (30d)",
+        "shortName": "VOL",
+        "value": "12.1%",
+        "rawValue": 12.1,
+        "interpretation": "Low volatility — market in consolidation phase",
+        "status": "neutral"
+      }
+    ]
+  }
+]

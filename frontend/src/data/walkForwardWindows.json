@@ -1,0 +1,74 @@
+[
+  {
+    "window": 1,
+    "trainPeriod": "Jan 2023 - Mar 2023",
+    "testPeriod": "Apr 2023",
+    "strategyReturn": 8.2,
+    "baselineReturn": 3.4,
+    "maxDrawdown": -4.1,
+    "trades": 6
+  },
+  {
+    "window": 2,
+    "trainPeriod": "Feb 2023 - Apr 2023",
+    "testPeriod": "May 2023",
+    "strategyReturn": -2.1,
+    "baselineReturn": -5.8,
+    "maxDrawdown": -7.3,
+    "trades": 5
+  },
+  {
+    "window": 3,
+    "trainPeriod": "Mar 2023 - May 2023",
+    "testPeriod": "Jun 2023",
+    "strategyReturn": 12.4,
+    "baselineReturn": 6.2,
+    "maxDrawdown": -3.8,
+    "trades": 8
+  },
+  {
+    "window": 4,
+    "trainPeriod": "Apr 2023 - Jun 2023",
+    "testPeriod": "Jul 2023",
+    "strategyReturn": 5.7,
+    "baselineReturn": 4.1,
+    "maxDrawdown": -5.2,
+    "trades": 4
+  },
+  {
+    "window": 5,
+    "trainPeriod": "May 2023 - Jul 2023",
+    "testPeriod": "Aug 2023",
+    "strategyReturn": -4.3,
+    "baselineReturn": -8.1,
+    "maxDrawdown": -9.6,
+    "trades": 7
+  },
+  {
+    "window": 6,
+    "trainPeriod": "Jun 2023 - Aug 2023",
+    "testPeriod": "Sep 2023",
+    "strategyReturn": 9.8,
+    "baselineReturn": 2.3,
+    "maxDrawdown": -4.7,
+    "trades": 6
+  },
+  {
+    "window": 7,
+    "trainPeriod": "Jul 2023 - Sep 2023",
+    "testPeriod": "Oct 2023",
+    "strategyReturn": 6.2,
+    "baselineReturn": 5.9,
+    "maxDrawdown": -3.2,
+    "trades": 5
+  },
+  {
+    "window": 8,
+    "trainPeriod": "Aug 2023 - Oct 2023",
+    "testPeriod": "Nov 2023",
+    "strategyReturn": 11.5,
+    "baselineReturn": 7.8,
+    "maxDrawdown": -2.9,
+    "trades": 7
+  }
+]
